@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152c">
+<title>ArtSpace | Seni Budaya XI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+ --bg:#0b1020;
+ --panel:#131b32;
+ --panel2:#1a2540;
+ --text:#edf0ff;
+ --muted:#9ca9c6;
+ --accent:#a78bfa;
+ --accent2:#38d9c5;
+ --gold:#f5c76b;
+ --border:rgba(255,255,255,.09);
+ --shadow:0 15px 45px rgba(0,0,0,.22);
+}
+body.light{
+ --bg:#f3f5fc;
+ --panel:#fff;
+ --panel2:#edf0fa;
+ --text:#202944;
+ --muted:#69738d;
+ --accent:#7655d9;
+ --accent2:#0b9d8b;
+ --gold:#c38b20;
+ --border:rgba(30,40,80,.11);
+ --shadow:0 12px 35px rgba(40,50,90,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Plus Jakarta Sans',sans-serif;
+ min-height:100vh;transition:.3s;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:270px;background:var(--panel);
+ border-right:1px solid var(--border);
+ padding:25px 17px;position:fixed;
+ height:100vh;overflow-y:auto;z-index:50;
+ transition:.3s;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px}
+.brand-icon{
+ width:45px;height:45px;border-radius:15px;
+ background:linear-gradient(135deg,#a78bfa,#38d9c5);
+ display:grid;place-items:center;font-size:23px;
+ box-shadow:0 5px 22px #8b5cf655;
+}
+.brand h2{font-size:17px;font-weight:800}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-label{
+ color:var(--muted);font-size:10px;font-weight:800;
+ letter-spacing:2px;padding:16px 12px 9px;
+}
+.nav-btn{
+ display:flex;align-items:center;gap:12px;width:100%;
+ padding:12px 13px;border:0;background:transparent;
+ color:var(--muted);border-radius:12px;text-align:left;
+ font-size:12px;font-weight:700;margin:3px 0;transition:.25s;
+}
+.nav-btn:hover,.nav-btn.active{
+ background:linear-gradient(100deg,#9675ee28,#38d9c514);
+ color:var(--accent);
+}
+.nav-btn.active{border-left:3px solid var(--accent)}
+.nav-icon{font-size:18px;width:24px;text-align:center}
+.sidebar-footer{
+ margin-top:30px;padding:16px;background:var(--panel2);
+ border-radius:15px;border:1px solid var(--border);
+}
+.sidebar-footer p{font-size:11px;color:var(--muted);line-height:1.7}
+.sidebar-footer strong{color:var(--gold)}
+.main{margin-left:270px;width:calc(100% - 270px);padding:25px 4% 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:9px}
+.icon-btn{
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--text);width:39px;height:39px;border-radius:12px;
+ display:grid;place-items:center;font-size:17px;
+ transition:.2s;
+}
+.icon-btn:hover{transform:translateY(-3px);color:var(--accent)}
+.profile{
+ padding:8px 13px;background:var(--panel);
+ border:1px solid var(--border);border-radius:12px;
+ font-size:11px;font-weight:700;
+}
+.menu-toggle{display:none}
+.page{display:none;animation:appear .4s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero{
+ background:linear-gradient(120deg,#292454,#253e60 60%,#14665f);
+ border-radius:25px;padding:42px;position:relative;overflow:hidden;
+ box-shadow:var(--shadow);margin-bottom:27px;
+}
+.hero:after{
+ content:"🎨";position:absolute;right:7%;top:10%;
+ font-size:125px;opacity:.15;transform:rotate(-15deg);
+ animation:float 4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-15deg)}50%{transform:translateY(-15px) rotate(-5deg)}}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#b8c8ff;font-weight:800;margin-bottom:16px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,47px);max-width:620px;line-height:1.2;color:white}
+.hero p{color:#d1d8f3;font-size:12px;line-height:1.9;margin-top:14px;max-width:530px}
+.hero-btn{
+ display:inline-flex;margin-top:23px;padding:12px 19px;
+ border-radius:11px;background:white;color:#292454;
+ font-size:11px;font-weight:800;border:0;
+}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 17px}
+.section-head h2{font-size:19px;font-weight:800}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:21px;box-shadow:var(--shadow);
+ transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card-icon{
+ width:47px;height:47px;border-radius:14px;
+ display:grid;place-items:center;font-size:23px;
+ background:linear-gradient(135deg,#9675ee28,#38d9c525);
+ margin-bottom:16px;
+}
+.card h3{font-size:13px;margin-bottom:8px}
+.card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.card button,.primary-btn{
+ border:0;background:linear-gradient(120deg,#9675ee,#586bdc);
+ color:white;padding:10px 14px;border-radius:10px;
+ font-size:10px;font-weight:800;margin-top:15px;
+}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}
+.stat{padding:17px;background:var(--panel);border:1px solid var(--border);border-radius:15px}
+.stat .number{font-size:24px;font-weight:800;color:var(--accent)}
+.stat p{font-size:10px;color:var(--muted);margin-top:5px}
+.progress-track{height:8px;background:var(--panel2);border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#38d9c5);border-radius:20px;transition:.4s}
+.search-box{
+ display:flex;gap:10px;align-items:center;background:var(--panel);
+ border:1px solid var(--border);border-radius:13px;padding:12px 15px;
+ margin:20px 0;
+}
+.search-box input{background:none;border:0;outline:0;color:var(--text);width:100%;font-size:12px}
+.content{line-height:1.9;font-size:12px;color:var(--muted)}
+.content h2{color:var(--text);font-size:20px;margin:27px 0 12px}
+.content h3{color:var(--text);font-size:15px;margin:22px 0 8px}
+.content h4{color:var(--accent);font-size:12px;margin:17px 0 7px}
+.content p{margin:9px 0}
+.content ul,.content ol{padding-left:22px;margin:9px 0}
+.content li{margin:5px 0}
+.content strong{color:var(--text)}
+.note{
+ padding:16px 18px;border-left:3px solid var(--accent);
+ background:var(--panel2);border-radius:0 12px 12px 0;
+ margin:15px 0;color:var(--text);
+}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:11px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left}
+th{background:var(--panel2);color:var(--accent)}
+tr:nth-child(even){background:var(--panel2)}
+.lesson-header{
+ background:linear-gradient(120deg,#292454,#244f60);
+ border-radius:20px;padding:29px;margin-bottom:20px;color:white;
+}
+.lesson-header small{letter-spacing:2px;color:#b9c8ff;font-weight:800}
+.lesson-header h1{font-family:'Playfair Display',serif;font-size:29px;margin:12px 0}
+.lesson-header p{font-size:11px;color:#d1dcf4;line-height:1.8}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px}
+.lesson-body{background:var(--panel);border:1px solid var(--border);padding:25px;border-radius:18px;min-width:0}
+.lesson-toc{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:16px;height:max-content;position:sticky;top:20px}
+.lesson-toc h3{font-size:12px;margin-bottom:12px}
+.lesson-toc button{display:block;width:100%;border:0;background:none;color:var(--muted);text-align:left;font-size:10px;padding:9px 4px;border-bottom:1px solid var(--border)}
+.lesson-toc button:hover{color:var(--accent)}
+.lesson-complete{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:17px;border-top:1px solid var(--border);gap:10px}
+.lesson-complete button{padding:10px 13px;border:0;border-radius:10px;background:#168c72;color:white;font-size:10px;font-weight:800}
+.color-wheel{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.swatch{width:65px;height:65px;border-radius:12px;display:grid;place-items:end center;padding-bottom:7px;color:white;font-size:9px;font-weight:800;text-shadow:0 1px 4px #000}
+.quiz-question{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:15px;margin-bottom:13px}
+.quiz-question h3{font-size:12px;line-height:1.8;margin-bottom:12px}
+.option{display:flex;gap:9px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:10px;margin:7px 0;font-size:11px;cursor:pointer}
+.option:hover{border-color:var(--accent)}
+.option input{accent-color:var(--accent)}
+.option.correct{background:#168c7220;border-color:#168c72}
+.option.wrong{background:#d94e4e20;border-color:#d94e4e}
+.result{padding:22px;background:var(--panel2);border-radius:15px;text-align:center;margin-top:20px}
+.result h2{font-size:30px;color:var(--accent)}
+.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;cursor:pointer;perspective:800px}
+.flash-inner{padding:35px;width:100%;background:linear-gradient(135deg,#373064,#235b62);border-radius:18px;color:white;min-height:180px;display:grid;place-items:center;transition:.3s}
+.flash-inner:hover{transform:scale(.98)}
+.flash-inner h2{font-size:22px}
+.flash-inner p{font-size:12px;line-height:1.8}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:30px 0}
+.toast{position:fixed;bottom:25px;right:25px;padding:13px 20px;background:#168c72;color:white;border-radius:12px;font-size:11px;z-index:100;transform:translateY(100px);transition:.3s}
+.toast.show{transform:translateY(0)}
+.art-box{padding:20px;background:var(--panel2);border-radius:14px;margin:15px 0}
+.art-box svg{width:100%;max-height:170px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.lesson-layout{grid-template-columns:1fr}.lesson-toc{position:static;order:-1}.lesson-toc button{display:inline-block;width:auto;margin-right:10px}}
+@media(max-width:750px){
+ .sidebar{transform:translateX(-100%);width:270px}
+ .sidebar.open{transform:translateX(0);box-shadow:20px 0 50px #0008}
+ .main{margin-left:0;width:100%;padding:17px 15px 45px}
+ .menu-toggle{display:grid}
+ .hero{padding:28px 23px}
+ .hero:after{font-size:80px;right:3%}
+ .grid{grid-template-columns:1fr}
+ .stat-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+ .stat{padding:12px 8px}
+ .stat .number{font-size:19px}
+ .stat p{font-size:9px}
+ .profile{display:none}
+ .lesson-body{padding:17px}
+ .lesson-header{padding:22px}
+ .lesson-header h1{font-size:23px}
+ .section-head h2{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <div class="brand-icon">🎨</div>
+  <div><h2>ArtSpace</h2><small>LEARNING STUDIO</small></div>
+ </div>
+
+ <div class="nav-label">MENU UTAMA</div>
+ <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span> Dashboard</button>
+ <button class="nav-btn" data-page="apresiasi"><span class="nav-icon">🖼️</span> Berapresiasi Seni Rupa</button>
+ <button class="nav-btn" data-page="berkarya"><span class="nav-icon">🎨</span> Berkarya Seni Rupa</button>
+
+ <div class="nav-label">MATERI PEMBELAJARAN</div>
+ <button class="nav-btn" data-page="ekspresi"><span class="nav-icon">✨</span> Berekspresi</button>
+ <button class="nav-btn" data-page="eksperimen"><span class="nav-icon">🧪</span> Bereksperimen</button>
+ <button class="nav-btn" data-page="penciptaan"><span class="nav-icon">💡</span> Penciptaan Seni Rupa</button>
+ <button class="nav-btn" data-page="visual"><span class="nav-icon">👁️</span> Aspek Visual</button>
+ <button class="nav-btn" data-page="operasional"><span class="nav-icon">🛠️</span> Aspek Operasional</button>
+ <button class="nav-btn" data-page="lukis"><span class="nav-icon">🖌️</span> Seni Lukis</button>
+ <button class="nav-btn" data-page="unsur"><span class="nav-icon">🌈</span> Unsur Seni Rupa</button>
+ <button class="nav-btn" data-page="prinsip"><span class="nav-icon">⚖️</span> Prinsip Seni Rupa</button>
+ <button class="nav-btn" data-page="teknik"><span class="nav-icon">🖍️</span> Teknik dan Media</button>
+
+ <div class="nav-label">LATIHAN DAN EVALUASI</div>
+ <button class="nav-btn" data-page="ringkasan"><span class="nav-icon">📚</span> Rangkuman</button>
+ <button class="nav-btn" data-page="flashcard"><span class="nav-icon">🃏</span> Flashcard</button>
+ <button class="nav-btn" data-page="quiz"><span class="nav-icon">📝</span> Kuis Interaktif</button>
+
+ <div class="sidebar-footer">
+  <strong>✦ KEEP CREATING!</strong>
+  <p>Belajar seni bukan hanya melihat keindahan, tetapi juga memahami makna di balik setiap karya.</p>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
+   <div class="breadcrumb">ARTSPACE / <span id="crumb">DASHBOARD</span></div>
+  </div>
+  <div class="top-actions">
+   <button class="icon-btn" id="themeBtn" title="Ganti tema">☀️</button>
+   <div class="profile">🎓 SISWA KELAS XI</div>
+  </div>
+ </header>
+
+<!-- DASHBOARD -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">✦ DIGITAL LEARNING EXPERIENCE</div>
+  <h1>Explore The World<br>of Fine Arts.</h1>
+  <p>Selamat datang di ArtSpace. Pelajari seni budaya kelas XI semester 1 melalui pembelajaran interaktif, materi lengkap, ilustrasi, dan evaluasi yang menarik.</p>
+  <button class="hero-btn" onclick="showPage('apresiasi')">MULAI BELAJAR →</button>
+ </div>
+
+ <div class="stat-grid">
+  <div class="stat"><div class="number" id="progressText">0%</div><p>Progres Belajar</p></div>
+  <div class="stat"><div class="number" id="completedText">0</div><p>Materi Selesai</p></div>
+  <div class="stat"><div class="number">XI</div><p>Jenjang Pendidikan</p></div>
+ </div>
+ <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+ <div class="section-head">
+  <div><h2>🚀 Mulai Pembelajaran</h2><p>Pilih materi yang ingin kamu pelajari.</p></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="card-icon">🖼️</div><h3>Apresiasi Seni Rupa</h3><p>Pelajari pengertian, empati, budaya, dan komunikasi dalam seni rupa.</p><button onclick="showPage('apresiasi')">Pelajari Materi →</button></div>
+  <div class="card"><div class="card-icon">🎨</div><h3>Berkarya Seni Rupa</h3><p>Kenali proses berekspresi, eksperimen, dan penciptaan karya seni.</p><button onclick="showPage('berkarya')">Pelajari Materi →</button></div>
+  <div class="card"><div class="card-icon">💡</div><h3>Penciptaan Seni Rupa</h3><p>Pahami aspek konseptual, visual, dan operasional.</p><button onclick="showPage('penciptaan')">Pelajari Materi →</button></div>
+  <div class="card"><div class="card-icon">🌈</div><h3>Unsur Seni Rupa</h3><p>Pelajari garis, warna, bentuk, ruang, tekstur, dan gelap terang.</p><button onclick="showPage('unsur')">Pelajari Materi →</button></div>
+  <div class="card"><div class="card-icon">🖌️</div><h3>Seni Lukis</h3><p>Kenali ruang lingkup, media, faktor, dan teknik seni lukis.</p><button onclick="showPage('lukis')">Pelajari Materi →</button></div>
+  <div class="card"><div class="card-icon">📝</div><h3>Evaluasi Pembelajaran</h3><p>Uji pemahamanmu melalui soal pilihan ganda interaktif.</p><button onclick="showPage('quiz')">Kerjakan Kuis →</button></div>
+ </div>
+
+ <div class="section-head"><div><h2>📌 Panduan Belajar</h2><p>Strategi agar lebih mudah memahami materi.</p></div></div>
+ <div class="card content">
+  <ol>
+   <li>Pelajari materi secara berurutan.</li>
+   <li>Catat istilah-istilah penting.</li>
+   <li>Pahami perbedaan setiap aspek penciptaan.</li>
+   <li>Gunakan flashcard untuk menghafal.</li>
+   <li>Kerjakan kuis setelah selesai membaca.</li>
+  </ol>
+ </div>
+</section>
+
+<!-- APRESIASI -->
+<section class="page" id="apresiasi">
+ <div class="lesson-header"><small>BAB 01 • APRESIASI</small><h1>Berapresiasi Seni Rupa</h1><p>Memahami, menikmati, menghayati, dan menghargai karya seni rupa.</p></div>
+ <div class="lesson-layout">
+ <article class="lesson-body content">
+ <h2>1. Pengertian Apresiasi Seni Rupa</h2>
+ <p>Apresiasi seni rupa merupakan kegiatan mengindra, merasakan, menikmati, menghayati, memahami, dan menghargai nilai-nilai keindahan yang terdapat dalam karya seni rupa.</p>
+ <p>Apresiasi tidak hanya berarti melihat karya seni, melainkan juga memahami proses penciptaan, makna, pesan, dan nilai estetika yang terkandung di dalamnya.</p>
+
+ <div class="note"><strong>Inti materi:</strong> Apresiasi seni merupakan sikap menghargai karya seni melalui pengamatan, penghayatan, pemahaman, dan penilaian.</div>
+
+ <h3>2. Tiga Domain Apresiasi Menurut Brent G. Wilson</h3>
+ <ul>
+ <li><strong>Feeling (Perasaan):</strong> berkaitan dengan perasaan keindahan dan respons emosional terhadap karya seni.</li>
+ <li><strong>Valuing (Penilaian):</strong> berkaitan dengan kegiatan menilai dan menentukan nilai suatu karya seni.</li>
+ <li><strong>Empathizing (Empati):</strong> berkaitan dengan kemampuan memahami seniman dan dunia seni rupa.</li>
+ </ul>
+
+ <h3>3. Tahapan Pengalaman Apresiasi</h3>
+ <ol>
+ <li><strong>Sensasi:</strong> reaksi awal pancaindra saat melihat atau mengamati karya.</li>
+ <li><strong>Emosi:</strong> munculnya perasaan ketika menikmati karya seni.</li>
+ <li><strong>Impresi:</strong> kesan yang diperoleh setelah mengamati karya.</li>
+ <li><strong>Interpretasi:</strong> proses menafsirkan makna atau pesan karya.</li>
+ <li><strong>Apresiasi:</strong> kegiatan menerima, menikmati, dan menghargai karya.</li>
+ <li><strong>Evaluasi:</strong> memberikan penilaian terhadap kualitas karya seni.</li>
+ </ol>
+
+ <h3>4. Pengembangan Sikap Apresiatif</h3>
+ <p>Sikap apresiatif merupakan perilaku menghargai dan menikmati karya seni. Setiap manusia mempunyai <strong>sense of beauty</strong>, yaitu rasa keindahan.</p>
+ <ul>
+ <li>Menghargai karya seni orang lain.</li>
+ <li>Tidak merendahkan hasil karya orang lain.</li>
+ <li>Menghargai perbedaan gaya dan aliran seni.</li>
+ <li>Mengunjungi pameran seni.</li>
+ <li>Mempelajari sejarah seni dan budaya.</li>
+ <li>Tidak menjiplak karya orang lain.</li>
+ </ul>
+
+ <h3>5. Pengembangan Sikap Empati</h3>
+ <p>Empati adalah kemampuan memahami dan merasakan keadaan, perasaan, serta pengalaman orang lain.</p>
+ <p>Dalam seni rupa, empati berarti memahami perjuangan, proses kreatif, dan kontribusi seniman terhadap masyarakat.</p>
+ <h4>Contoh perilaku empati</h4>
+ <ul>
+ <li>Menghargai hasil karya seniman.</li>
+ <li>Mengakui usaha dan kreativitas seniman.</li>
+ <li>Menghormati perbedaan pandangan.</li>
+ <li>Mendukung perkembangan seni budaya.</li>
+ <li>Menghargai jasa budayawan.</li>
+ </ul>
+
+ <h4>Perbedaan Simpati dan Empati</h4>
+ <table><tr><th>Simpati</th><th>Empati</th></tr>
+ <tr><td>Ikut merasa tertarik atau prihatin terhadap keadaan orang lain.</td><td>Berusaha memahami perasaan dan pengalaman orang lain dari sudut pandangnya.</td></tr>
+ </table>
+
+ <h3>6. Manusia Berbudaya</h3>
+ <p>Budaya berasal dari bahasa Sanskerta, yaitu <strong>buddhayah</strong>, bentuk jamak dari budhi yang berarti akal atau budi.</p>
+ <p>Menurut Koentjaraningrat, kebudayaan merupakan keseluruhan gagasan dan karya manusia yang dibiasakan melalui proses belajar beserta hasil budi dan karyanya.</p>
+ <h4>Tiga Wujud Kebudayaan</h4>
+ <ol>
+ <li><strong>Ide atau gagasan:</strong> nilai, norma, aturan, dan pemikiran masyarakat.</li>
+ <li><strong>Aktivitas:</strong> tindakan dan kegiatan manusia dalam kehidupan sosial.</li>
+ <li><strong>Artefak:</strong> hasil karya fisik manusia seperti batik, keris, rumah adat, dan benda seni.</li>
+ </ol>
+
+ <h4>Contoh Perilaku Manusia Berbudaya</h4>
+ <ul><li>Melestarikan kesenian tradisional.</li><li>Menghormati adat istiadat daerah lain.</li><li>Menjaga benda bersejarah.</li><li>Menghargai keberagaman budaya.</li><li>Menjaga sopan santun.</li></ul>
+
+ <h3>7. Interaksi dan Komunikasi Efektif</h3>
+ <p><strong>Interaksi</strong> merupakan hubungan timbal balik antarindividu atau kelompok. <strong>Komunikasi</strong> adalah proses penyampaian pesan atau informasi kepada orang lain.</p>
+ <h4>Sikap yang diperlukan</h4>
+ <ul>
+ <li><strong>Demokratis:</strong> memberikan kesempatan yang sama untuk berpendapat.</li>
+ <li><strong>Etis:</strong> bertindak sopan sesuai norma.</li>
+ <li><strong>Toleransi:</strong> menghargai perbedaan pendapat.</li>
+ <li><strong>Tidak diskriminatif:</strong> tidak membeda-bedakan orang.</li>
+ <li><strong>Kerja sama:</strong> bekerja bersama untuk mencapai tujuan.</li>
+ </ul>
+ </article>
+ <aside class="lesson-toc"><h3>DAFTAR ISI</h3>
+ <button onclick="scrollToId('apresiasi')">Pengertian apresiasi</button>
+ <button onclick="scrollToId('apresiasi')">Tiga domain apresiasi</button>
+ <button onclick="scrollToId('apresiasi')">Tahapan apresiasi</button>
+ <button onclick="scrollToId('apresiasi')">Sikap empati</button>
+ <button onclick="scrollToId('apresiasi')">Manusia berbudaya</button>
+ <button onclick="scrollToId('apresiasi')">Interaksi komunikasi</button>
+ </aside>
+ </div>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('apresiasi')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- BERKARYA -->
+<section class="page" id="berkarya">
+ <div class="lesson-header"><small>BAB 02 • BERKARYA</small><h1>Berkarya Seni Rupa</h1><p>Proses menciptakan karya dengan kreativitas, keterampilan, imajinasi, dan gagasan.</p></div>
+ <article class="lesson-body content">
+ <h2>1. Pengertian Berkarya Seni Rupa</h2>
+ <p>Berkarya seni rupa adalah kegiatan menciptakan karya seni melalui pengolahan unsur visual dengan memanfaatkan kreativitas, keterampilan, imajinasi, perasaan, dan gagasan.</p>
+ <h3>Tujuan Berkarya Seni Rupa</h3>
+ <ol><li>Ekspresi diri.</li><li>Menciptakan keindahan.</li><li>Menyampaikan pesan.</li><li>Menyampaikan kritik sosial.</li><li>Mendokumentasikan pengalaman.</li><li>Mengembangkan kreativitas.</li><li>Mendapatkan kepuasan batin.</li></ol>
+ <h2>2. Pengertian Berekspresi</h2>
+ <p>Berekspresi merupakan kegiatan mengungkapkan perasaan, pikiran, gagasan, dan pengalaman batin melalui karya seni.</p>
+ <h3>Fungsi Berekspresi</h3>
+ <ul><li>Menyalurkan emosi.</li><li>Mengembangkan potensi artistik.</li><li>Meningkatkan kreativitas.</li><li>Menjadi sarana refleksi diri.</li><li>Menghasilkan karya yang bermakna.</li></ul>
+ <h2>3. Pendekatan Saintifik dalam Berekspresi</h2>
+ <div class="note"><strong>Hafalkan urutannya: Mengamati → Menanyakan → Mencoba → Menalar → Menyajikan.</strong></div>
+ <h3>1. Mengamati (Observing)</h3><p>Mengamati dan mengenali realitas internal, pengalaman, serta keadaan batin diri sendiri.</p>
+ <h3>2. Menanyakan (Questioning)</h3><p>Mengajukan pertanyaan untuk menentukan perasaan, pengalaman, dan persoalan yang ingin diungkapkan.</p>
+ <h3>3. Mencoba (Experimenting)</h3><p>Mengembangkan gagasan ke bentuk visual melalui imajinasi dan pembuatan beberapa sketsa alternatif.</p>
+ <h3>4. Menalar (Associating)</h3><p>Menganalisis, membandingkan, dan memilih sketsa berdasarkan kekuatan konsep, unsur visual, bahan, serta teknik.</p>
+ <h3>5. Menyajikan (Communicating)</h3><p>Mewujudkan gagasan menjadi karya seni dan mempresentasikan hasilnya kepada orang lain.</p>
+ <h2>4. Bentuk Visual dalam Berekspresi</h2>
+ <h3>Figuratif</h3><p>Karya yang menggambarkan objek nyata atau menyerupai bentuk alamiah yang dapat dikenali. Contoh: manusia, hewan, dan pemandangan.</p>
+ <h3>Semifiguratif</h3><p>Karya yang masih memperlihatkan objek nyata, tetapi sudah mengalami penyederhanaan, perubahan, atau distorsi.</p>
+ <h3>Nonfiguratif</h3><p>Karya yang tidak menggambarkan objek alamiah secara langsung dan menggunakan bentuk abstrak.</p>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('berkarya')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- EKSPRESI -->
+<section class="page" id="ekspresi">
+ <div class="lesson-header"><small>PEMBELAJARAN • EKSPRESI</small><h1>Berekspresi dalam Seni Rupa</h1><p>Mengenali tahapan pengungkapan gagasan dan perasaan melalui bahasa visual.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Hakikat Ekspresi</h2>
+ <p>Ekspresi merupakan pengungkapan isi batin seseorang melalui bentuk visual. Dalam seni lukis, ekspresi diwujudkan melalui garis, warna, bentuk, tekstur, dan komposisi.</p>
+ <h3>B. Realitas Internal dan Eksternal</h3>
+ <table><tr><th>Internal</th><th>Eksternal</th></tr>
+ <tr><td>Emosi</td><td>Lingkungan alam</td></tr><tr><td>Harapan</td><td>Kehidupan sosial</td></tr><tr><td>Cita-cita</td><td>Peristiwa sejarah</td></tr><tr><td>Pengalaman pribadi</td><td>Kondisi masyarakat</td></tr><tr><td>Imajinasi</td><td>Budaya dan politik</td></tr></table>
+ <h2>C. Katarsis</h2>
+ <p>Katarsis adalah proses pelepasan atau penyaluran tekanan emosional melalui kegiatan tertentu, termasuk berkesenian.</p>
+ <h2>D. Penerapan Ekspresi</h2>
+ <ol><li>Menentukan pengalaman atau gagasan.</li><li>Mengidentifikasi emosi yang ingin disampaikan.</li><li>Memilih objek dan simbol visual.</li><li>Menentukan warna dan komposisi.</li><li>Membuat sketsa.</li><li>Mewujudkan karya.</li><li>Mempresentasikan karya.</li></ol>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('ekspresi')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- EKSPERIMEN -->
+<section class="page" id="eksperimen">
+ <div class="lesson-header"><small>PEMBELAJARAN • KREATIVITAS</small><h1>Bereksperimen dalam Seni Rupa</h1><p>Menemukan kemungkinan, teknik, dan gagasan baru dalam penciptaan seni.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Pengertian Bereksperimen</h2>
+ <p>Bereksperimen adalah kegiatan mencoba berbagai kemungkinan baru dalam menciptakan karya seni untuk mengembangkan kreativitas, menemukan teknik, dan menghasilkan karya yang unik.</p>
+ <h3>B. Bentuk Eksperimen</h3>
+ <ul><li>Menciptakan bentuk seni baru.</li><li>Mengombinasikan aspek konseptual.</li><li>Memodifikasi aturan atau kebiasaan seni.</li><li>Menggunakan media yang berbeda.</li><li>Menciptakan karya dengan pendekatan baru.</li></ul>
+ <h2>C. Lima Kemampuan Kreatif Menurut Guilford</h2>
+ <h3>1. Fluensi (Fluency)</h3><p>Kemampuan menghasilkan banyak gagasan dengan lancar.</p>
+ <h3>2. Fleksibilitas (Flexibility)</h3><p>Kemampuan menggunakan berbagai pendekatan untuk menyelesaikan masalah.</p>
+ <h3>3. Orisinalitas (Originality)</h3><p>Kemampuan menciptakan gagasan yang asli, unik, dan berbeda.</p>
+ <h3>4. Elaborasi (Elaboration)</h3><p>Kemampuan mengembangkan dan memperinci suatu gagasan.</p>
+ <h3>5. Redefinisi (Redefinition)</h3><p>Kemampuan melihat atau merumuskan kembali sesuatu dari sudut pandang berbeda.</p>
+ <div class="note"><strong>Contoh:</strong> Ketika membuat lukisan alam, fluensi menghasilkan banyak ide, fleksibilitas mencoba berbagai teknik, orisinalitas membuat konsep unik, elaborasi memperinci lukisan, dan redefinisi mengubah cara pandang terhadap objek.</div>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('eksperimen')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- PENCIPTAAN -->
+<section class="page" id="penciptaan">
+ <div class="lesson-header"><small>PEMBELAJARAN • KONSEP PENCIPTAAN</small><h1>Penciptaan Seni Rupa</h1><p>Mengenali aspek konseptual, visual, dan operasional dalam penciptaan karya seni.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Pengertian Penciptaan Seni Rupa Murni</h2>
+ <p>Penciptaan seni rupa murni merupakan kegiatan berkarya seni yang bertujuan mengungkapkan pikiran, perasaan, dan pengalaman manusia ke dalam bentuk visual dengan mengutamakan nilai estetika.</p>
+ <h3>B. Tiga Aspek Penciptaan Seni Rupa</h3>
+ <div class="note"><strong>1. Aspek Konseptual</strong><br>Berhubungan dengan ide, gagasan, sumber inspirasi, tema, tujuan, dan prinsip estetika.</div>
+ <div class="note"><strong>2. Aspek Visual</strong><br>Berhubungan dengan perwujudan gagasan menjadi bentuk visual melalui unsur rupa, komposisi, dan gaya pribadi.</div>
+ <div class="note"><strong>3. Aspek Operasional</strong><br>Berhubungan dengan proses teknis penciptaan karya dari persiapan sampai tahap akhir.</div>
+ <h2>C. Aspek Konseptual</h2>
+ <h3>1. Penemuan Sumber Inspirasi</h3>
+ <p>Sumber inspirasi merupakan titik awal munculnya gagasan penciptaan seni.</p>
+ <h4>Realitas Internal</h4><p>Berasal dari dalam diri manusia, seperti harapan, emosi, nalar, intuisi, pengalaman, imajinasi, dan kepribadian.</p>
+ <h4>Realitas Eksternal</h4><p>Berasal dari luar diri manusia, seperti hubungan manusia dengan Tuhan, sesama, alam, masyarakat, sejarah, politik, dan kebudayaan.</p>
+ <h3>2. Penetapan Interes Seni</h3>
+ <h4>Interes Pragmatis</h4><p>Menempatkan seni sebagai alat untuk mencapai tujuan tertentu, seperti pendidikan, dakwah, moral, atau kepentingan nasional.</p>
+ <h4>Interes Reflektif</h4><p>Menempatkan seni sebagai pencerminan realitas kehidupan, baik kenyataan maupun khayalan atau keadaan ideal.</p>
+ <h4>Interes Estetis</h4><p>Menempatkan seni sebagai kegiatan mengeksplorasi nilai keindahan secara mandiri. Dikenal dengan ungkapan <em>art for art's sake</em>.</p>
+ <h3>3. Penetapan Interes Bentuk</h3>
+ <ul><li><strong>Figuratif:</strong> bentuk yang menyerupai objek nyata.</li><li><strong>Semifiguratif:</strong> objek nyata yang mengalami perubahan.</li><li><strong>Nonfiguratif:</strong> bentuk abstrak tanpa objek alamiah langsung.</li></ul>
+ <h3>4. Penetapan Prinsip Estetik</h3>
+ <h4>Pramodern</h4><p>Menekankan representasi alam dan pelestarian kaidah estetika tradisional.</p>
+ <h4>Modern</h4><p>Mengutamakan kreativitas, penemuan, orisinalitas, dan gaya pribadi.</p>
+ <h4>Posmodern</h4><p>Menggabungkan berbagai gaya, pendekatan, dan permainan tanda atau makna secara kritis maupun ironis.</p>
+ <h2>D. Perbedaan Tiga Pendekatan Estetika</h2>
+ <table><tr><th>Pramodern</th><th>Modern</th><th>Posmodern</th></tr>
+ <tr><td>Tradisi</td><td>Kebaruan</td><td>Perpaduan gaya</td></tr>
+ <tr><td>Kaidah lama</td><td>Orisinalitas</td><td>Permainan tanda</td></tr>
+ <tr><td>Representasi</td><td>Eksperimen</td><td>Interpretasi kritis</td></tr></table>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('penciptaan')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- VISUAL -->
+<section class="page" id="visual">
+ <div class="lesson-header"><small>PEMBELAJARAN • VISUAL</small><h1>Aspek Visual Seni Rupa</h1><p>Struktur visual, komposisi, dan gaya pribadi.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Pengertian Aspek Visual</h2>
+ <p>Aspek visual berkaitan dengan bagaimana gagasan diwujudkan menjadi bentuk karya yang dapat dilihat.</p>
+ <h2>B. Struktur Visual</h2>
+ <p>Struktur visual adalah susunan atau pengorganisasian unsur-unsur rupa yang membentuk karya seni. Struktur visual membantu memperjelas <strong>subject matter</strong>.</p>
+ <div class="note"><strong>Subject matter</strong> adalah pokok persoalan atau tema utama yang ingin disampaikan melalui karya seni.</div>
+ <p>Contoh tema sosial dapat diwujudkan melalui objek kehidupan masyarakat, sedangkan tema lingkungan dapat diwujudkan melalui lukisan hutan, sungai, atau pencemaran.</p>
+ <h2>C. Komposisi</h2>
+ <p>Komposisi adalah pengaturan unsur-unsur seni rupa agar menghasilkan karya yang harmonis, menarik, dan memiliki kesatuan.</p>
+ <h3>Empat prinsip komposisi</h3>
+ <ol><li><strong>Proporsi:</strong> perbandingan ukuran antara bagian objek.</li><li><strong>Keseimbangan:</strong> pengaturan unsur agar karya tidak berat sebelah.</li><li><strong>Irama:</strong> pengulangan unsur yang menimbulkan kesan gerak.</li><li><strong>Kesatuan:</strong> hubungan seluruh unsur yang membentuk satu karya utuh.</li></ol>
+ <h2>D. Gaya Pribadi</h2>
+ <p>Gaya pribadi adalah ciri khas yang membedakan karya seorang seniman dengan seniman lainnya.</p>
+ <h3>Tokoh Seni Lukis Indonesia</h3>
+ <ul><li><strong>Raden Saleh:</strong> dikenal dengan karya bercorak romantisisme dan suasana dramatis.</li><li><strong>Basoeki Abdullah:</strong> dikenal dengan penggambaran keindahan yang ideal dan permai.</li><li><strong>S. Soedjojono:</strong> dikenal dengan karya yang menghadirkan realitas kehidupan, heroisme, dan nasionalisme.</li></ul>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('visual')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- OPERASIONAL -->
+<section class="page" id="operasional">
+ <div class="lesson-header"><small>PEMBELAJARAN • TEKNIS</small><h1>Aspek Operasional</h1><p>Tahapan teknis untuk mewujudkan gagasan menjadi karya seni rupa.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Pengertian Aspek Operasional</h2>
+ <p>Aspek operasional adalah proses teknis yang dilakukan untuk mewujudkan gagasan menjadi karya seni rupa.</p>
+ <h2>B. Tiga Tahapan Operasional</h2>
+ <h3>1. Tahap Persiapan</h3>
+ <p>Tahap untuk mempersiapkan kebutuhan sebelum proses penciptaan karya.</p>
+ <ul><li>Menentukan bahan utama.</li><li>Menentukan bahan pendukung.</li><li>Mengolah bahan.</li><li>Menyiapkan alat utama.</li><li>Menyiapkan alat pendukung.</li></ul>
+ <p>Contoh: menyiapkan kanvas, cat, kuas, palet, dan kain lap.</p>
+ <h3>2. Tahap Pelaksanaan</h3>
+ <p>Tahap berlangsungnya proses penciptaan karya dari awal hingga selesai.</p>
+ <ul><li>Membuat sketsa.</li><li>Menentukan komposisi.</li><li>Mengolah unsur visual.</li><li>Menerapkan teknik berkarya.</li><li>Menyelesaikan bentuk karya.</li></ul>
+ <h3>3. Tahap Akhir</h3>
+ <p>Tahap penyelesaian dan penyiapan karya agar layak dipamerkan.</p>
+ <ul><li>Membersihkan karya.</li><li>Memberikan lapisan pelindung jika diperlukan.</li><li>Memasang bingkai.</li><li>Memasang kaca jika diperlukan.</li><li>Memberikan kemasan.</li><li>Menyiapkan identitas atau label karya.</li></ul>
+ <div class="note"><strong>INGAT!</strong><br>Persiapan = alat dan bahan.<br>Pelaksanaan = membuat karya.<br>Akhir = menyempurnakan dan menyiapkan karya.</div>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('operasional')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- SENI LUKIS -->
+<section class="page" id="lukis">
+ <div class="lesson-header"><small>PEMBELAJARAN • SENI LUKIS</small><h1>Mengenal Seni Lukis</h1><p>Pengertian, ruang lingkup, faktor, dan media seni lukis.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Pengertian Seni Lukis</h2>
+ <p>Seni lukis merupakan cabang seni rupa yang diwujudkan melalui pengolahan garis, warna, tekstur, ruang, dan bentuk pada bidang untuk mengekspresikan ide, emosi, pengalaman, dan nilai estetika.</p>
+ <h2>B. Ruang Lingkup Seni Lukis</h2>
+ <ul><li><strong>Mural:</strong> lukisan yang dibuat pada permukaan dinding.</li><li><strong>Miniatur:</strong> lukisan berukuran kecil dengan detail tertentu.</li><li><strong>Pottery:</strong> lukisan atau hiasan pada benda keramik.</li><li><strong>Manuskrip:</strong> ilustrasi atau lukisan pada naskah.</li><li><strong>Mosaik:</strong> gambar yang disusun dari potongan-potongan bahan.</li><li><strong>Potret:</strong> lukisan yang menggambarkan wajah atau sosok seseorang.</li><li><strong>Lukisan kaca:</strong> lukisan pada permukaan kaca.</li><li><strong>Enamel:</strong> karya lukis dengan bahan enamel.</li><li><strong>Digital art:</strong> karya yang dibuat menggunakan teknologi digital.</li><li><strong>Easel painting:</strong> lukisan pada bidang yang menggunakan penyangga atau easel.</li></ul>
+ <h2>C. Faktor Ideoplastis</h2>
+ <p>Faktor ideoplastis merupakan faktor yang bersifat rohaniah atau berkaitan dengan ide dan gagasan yang mendasari penciptaan seni lukis.</p>
+ <ul><li>Ide.</li><li>Pendapat.</li><li>Pengalaman.</li><li>Emosi.</li><li>Fantasi.</li><li>Imajinasi.</li></ul>
+ <h2>D. Faktor Fisioplastis</h2>
+ <p>Faktor fisioplastis merupakan faktor yang berkaitan dengan aspek fisik, teknis, dan pengorganisasian unsur visual dalam seni lukis.</p>
+ <ul><li>Garis.</li><li>Warna.</li><li>Tekstur.</li><li>Ruang.</li><li>Bentuk.</li><li>Teknik.</li><li>Komposisi.</li></ul>
+ <table><tr><th>Ideoplastis</th><th>Fisioplastis</th></tr><tr><td>Rohaniah</td><td>Fisik</td></tr><tr><td>Ide dan emosi</td><td>Unsur visual</td></tr><tr><td>Pengalaman</td><td>Teknik</td></tr><tr><td>Gagasan</td><td>Komposisi</td></tr></table>
+ <h2>E. Media Seni Lukis</h2>
+ <h3>Bahan</h3><p>Kanvas, kertas, cat air, cat minyak, cat akrilik, cat poster, tempera, dan pigmen warna.</p>
+ <h3>Peralatan</h3><p>Kuas, palet, pisau palet, pensil, penghapus, easel, kain lap, dan wadah air.</p>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('lukis')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- UNSUR -->
+<section class="page" id="unsur">
+ <div class="lesson-header"><small>PEMBELAJARAN • UNSUR VISUAL</small><h1>Unsur-Unsur Seni Rupa</h1><p>Elemen dasar yang membentuk karya seni rupa.</p></div>
+ <article class="lesson-body content">
+ <h2>1. Garis</h2>
+ <p>Garis adalah unsur seni rupa yang terbentuk dari titik yang bergerak sehingga menghasilkan dimensi panjang.</p>
+ <div class="art-box">
+ <svg viewBox="0 0 600 150">
+ <path d="M20 20 H170" stroke="#f5c76b" stroke-width="4"/>
+ <path d="M220 20 V90" stroke="#38d9c5" stroke-width="4"/>
+ <path d="M280 85 L380 10" stroke="#a78bfa" stroke-width="5"/>
+ <path d="M420 80 Q470 -10 550 80" stroke="#ff8d9e" stroke-width="5" fill="none"/>
+ <g fill="currentColor" font-size="12"><text x="20" y="115">Horizontal</text><text x="220" y="115">Vertikal</text><text x="280" y="115">Diagonal</text><text x="430" y="115">Lengkung</text></g>
+ </svg>
+ </div>
+ <table><tr><th>Jenis garis</th><th>Kesan</th></tr><tr><td>Horizontal</td><td>Tenang dan luas</td></tr><tr><td>Vertikal</td><td>Tegak dan stabil</td></tr><tr><td>Diagonal</td><td>Dinamis</td></tr><tr><td>Lengkung</td><td>Luwes dan lembut</td></tr><tr><td>Zig-zag</td><td>Tegas dan dinamis</td></tr><tr><td>Bergelombang</td><td>Mengalir dan lentur</td></tr></table>
+ <h2>2. Warna</h2>
+ <p>Warna merupakan unsur visual yang ditangkap oleh indra penglihatan dan berperan dalam menyampaikan suasana serta makna.</p>
+ <h3>Warna Primer</h3><p>Merah, kuning, dan biru dalam sistem warna pigmen tradisional.</p>
+ <div class="color-wheel"><div class="swatch" style="background:#e33">Merah</div><div class="swatch" style="background:#e9c300">Kuning</div><div class="swatch" style="background:#276be2">Biru</div></div>
+ <h3>Warna Sekunder</h3>
+ <table><tr><th>Pencampuran</th><th>Hasil</th></tr><tr><td>Merah + Kuning</td><td>Oranye</td></tr><tr><td>Kuning + Biru</td><td>Hijau</td></tr><tr><td>Merah + Biru</td><td>Ungu</td></tr></table>
+ <h3>Warna Tersier</h3><p>Hasil campuran warna primer dengan warna sekunder yang berdekatan, seperti kuning kehijauan, merah keunguan, dan biru kehijauan.</p>
+ <h3>Warna Komplementer</h3><p>Warna yang berlawanan dalam lingkaran warna, misalnya merah-hijau, biru-oranye, dan kuning-ungu.</p>
+ <h3>Warna Hangat dan Sejuk</h3><ul><li><strong>Hangat:</strong> merah, oranye, dan kuning.</li><li><strong>Sejuk:</strong> biru dan hijau.</li></ul>
+ <h3>Kromatik dan Akromatik</h3><ul><li><strong>Kromatik:</strong> memiliki rona warna, misalnya merah, biru, dan hijau.</li><li><strong>Akromatik:</strong> hitam, putih, dan abu-abu.</li></ul>
+ <h3>Sifat Warna</h3><ul><li><strong>Hue:</strong> identitas atau nama warna.</li><li><strong>Value:</strong> tingkat terang dan gelap.</li><li><strong>Saturation:</strong> tingkat kejenuhan atau kemurnian warna.</li></ul>
+ <h2>3. Ruang</h2><p>Ruang adalah keluasan bidang yang berkaitan dengan panjang, lebar, tinggi, dan kedalaman.</p>
+ <ul><li><strong>Dua dimensi:</strong> memiliki panjang dan lebar.</li><li><strong>Tiga dimensi:</strong> memiliki panjang, lebar, dan tinggi atau volume.</li></ul>
+ <h2>4. Tekstur</h2><p>Tekstur adalah kualitas permukaan benda atau karya seni.</p>
+ <ul><li><strong>Nyata:</strong> dapat dilihat dan dirasakan melalui perabaan.</li><li><strong>Semu:</strong> hanya memberikan kesan tekstur melalui penglihatan.</li></ul>
+ <h2>5. Bentuk</h2>
+ <ul><li><strong>Geometris:</strong> bentuk teratur seperti lingkaran, persegi, segitiga, kubus, dan tabung.</li><li><strong>Organis:</strong> bentuk alamiah seperti daun, awan, manusia, dan hewan.</li></ul>
+ <h2>6. Gelap Terang</h2><p>Gelap terang adalah perbedaan intensitas cahaya pada objek yang menghasilkan kesan volume, kedalaman, dan dimensi.</p>
+ <ul><li>Menunjukkan arah datang cahaya.</li><li>Mempertegas bentuk objek.</li><li>Menciptakan kesan tiga dimensi.</li><li>Membentuk suasana lukisan.</li></ul>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('unsur')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- PRINSIP -->
+<section class="page" id="prinsip">
+ <div class="lesson-header"><small>PEMBELAJARAN • KOMPOSISI</small><h1>Prinsip-Prinsip Seni Rupa</h1><p>Pedoman pengorganisasian unsur visual untuk menghasilkan karya yang harmonis.</p></div>
+ <article class="lesson-body content">
+ <h2>1. Keselarasan (Harmony)</h2><p>Hubungan antara unsur-unsur seni rupa yang menunjukkan kesesuaian sehingga menghasilkan karya harmonis.</p>
+ <h2>2. Kesebandingan (Proportion)</h2><p>Perbandingan ukuran antara bagian-bagian suatu objek atau objek satu dengan objek lainnya.</p>
+ <h2>3. Irama (Rhythm)</h2><p>Pengulangan atau perubahan susunan unsur visual secara teratur sehingga menimbulkan kesan gerak.</p>
+ <h2>4. Keseimbangan (Balance)</h2><p>Pengaturan unsur visual agar menghasilkan kesan seimbang dan tidak berat sebelah.</p>
+ <ul><li><strong>Simetris:</strong> susunan kanan dan kiri sama atau hampir sama.</li><li><strong>Asimetris:</strong> susunan berbeda tetapi tetap seimbang.</li><li><strong>Radial:</strong> susunan memancar dari satu titik pusat.</li></ul>
+ <h2>5. Penekanan (Emphasis)</h2><p>Prinsip untuk memberikan perhatian khusus pada bagian tertentu sehingga menjadi pusat perhatian.</p>
+ <div class="note"><strong>Hafalan:</strong> Harmony = keselarasan; Proportion = perbandingan; Rhythm = pengulangan; Balance = keseimbangan; Emphasis = penekanan.</div>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('prinsip')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- TEKNIK -->
+<section class="page" id="teknik">
+ <div class="lesson-header"><small>PEMBELAJARAN • TEKNIK</small><h1>Teknik dan Media Seni Lukis</h1><p>Mengenal bahan, peralatan, serta berbagai teknik melukis.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Teknik Seni Lukis</h2>
+ <h3>1. Aquarel</h3><p>Teknik melukis menggunakan cat air dengan sapuan tipis dan transparan.</p>
+ <h3>2. Plakat</h3><p>Teknik menggunakan sapuan warna tebal dan menutup permukaan bidang.</p>
+ <h3>3. Pointilis</h3><p>Teknik melukis menggunakan susunan titik-titik.</p>
+ <h3>4. Arsir</h3><p>Teknik membentuk gelap terang melalui goresan garis.</p>
+ <h3>5. Dussel</h3><p>Teknik menggosok untuk menghasilkan gradasi gelap terang.</p>
+ <h3>6. Blok</h3><p>Teknik menutup bidang dengan satu warna secara merata.</p>
+ <h3>7. Impasto</h3><p>Teknik menggunakan cat tebal sehingga menghasilkan tekstur yang menonjol.</p>
+ <h2>B. Bahan Seni Lukis</h2>
+ <ul><li>Kanvas.</li><li>Kertas.</li><li>Cat air.</li><li>Cat minyak.</li><li>Cat akrilik.</li><li>Cat poster.</li><li>Cat tempera.</li><li>Pigmen warna.</li></ul>
+ <h2>C. Peralatan Seni Lukis</h2>
+ <ul><li>Kuas.</li><li>Palet.</li><li>Pisau palet.</li><li>Pensil.</li><li>Penghapus.</li><li>Easel.</li><li>Kain lap.</li><li>Wadah air.</li></ul>
+ </article>
+ <div class="lesson-complete"><span>Sudah mempelajari bab ini?</span><button onclick="complete('teknik')">✓ Tandai selesai</button></div>
+</section>
+
+<!-- RANGKUMAN -->
+<section class="page" id="ringkasan">
+ <div class="lesson-header"><small>REVIEW • FINAL PREPARATION</small><h1>Rangkuman Inti Ujian</h1><p>Materi penting yang wajib dipahami dan dihafalkan.</p></div>
+ <article class="lesson-body content">
+ <h2>A. Urutan Pendekatan Saintifik</h2>
+ <div class="note">Mengamati → Menanyakan → Mencoba → Menalar → Menyajikan.</div>
+ <h2>B. Tiga Aspek Penciptaan Seni Rupa</h2>
+ <div class="note">Konseptual → Visual → Operasional.</div>
+ <h2>C. Empat Bagian Aspek Konseptual</h2>
+ <ol><li>Sumber inspirasi.</li><li>Interes seni.</li><li>Interes bentuk.</li><li>Prinsip estetik.</li></ol>
+ <h2>D. Tiga Bagian Aspek Visual</h2>
+ <ol><li>Struktur visual.</li><li>Komposisi.</li><li>Gaya pribadi.</li></ol>
+ <h2>E. Tiga Tahap Aspek Operasional</h2>
+ <ol><li>Persiapan.</li><li>Pelaksanaan.</li><li>Akhir.</li></ol>
+ <h2>F. Lima Kemampuan Kreativitas Guilford</h2>
+ <ol><li>Fluensi.</li><li>Fleksibilitas.</li><li>Orisinalitas.</li><li>Elaborasi.</li><li>Redefinisi.</li></ol>
+ <h2>G. Istilah Penting</h2>
+ <table><tr><th>Istilah</th><th>Makna</th></tr>
+ <tr><td>Katarsis</td><td>Pelepasan tekanan emosional.</td></tr>
+ <tr><td>Subject matter</td><td>Pokok persoalan karya.</td></tr>
+ <tr><td>Figuratif</td><td>Menggambarkan objek alamiah.</td></tr>
+ <tr><td>Semifiguratif</td><td>Objek nyata yang diubah.</td></tr>
+ <tr><td>Nonfiguratif</td><td>Bentuk abstrak.</td></tr>
+ <tr><td>Hue</td><td>Nama atau identitas warna.</td></tr>
+ <tr><td>Value</td><td>Tingkat terang dan gelap.</td></tr>
+ <tr><td>Saturation</td><td>Tingkat kejenuhan warna.</td></tr>
+ <tr><td>Mural</td><td>Lukisan dinding.</td></tr>
+ <tr><td>Tekstur nyata</td><td>Dapat dirasakan peraba.</td></tr>
+ <tr><td>Tekstur semu</td><td>Hanya terlihat oleh mata.</td></tr>
+ <tr><td>Ideoplastis</td><td>Faktor ide dan rohaniah.</td></tr>
+ <tr><td>Fisioplastis</td><td>Faktor fisik dan teknis.</td></tr>
+ </table>
+ <h2>H. Strategi Belajar</h2>
+ <ul><li>Hafalkan tiga aspek penciptaan.</li><li>Pahami perbedaan internal dan eksternal.</li><li>Kuasai lima tahapan berekspresi.</li><li>Pelajari unsur visual dan prinsip komposisi.</li><li>Latih soal secara berulang.</li></ul>
+ </article>
+</section>
+
+<!-- FLASHCARD -->
+<section class="page" id="flashcard">
+ <div class="lesson-header"><small>MEMORY TRAINING</small><h1>Flashcard Seni Budaya</h1><p>Latih ingatanmu dengan kartu istilah dan pengertian.</p></div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><strong id="flashCount">Kartu 1</strong><span style="font-size:11px;color:var(--muted)">KLIK KARTU UNTUK MEMBALIK</span></div>
+  <div class="flashcard" onclick="flipCard()"><div class="flash-inner" id="flashInner"><div><h2 id="flashTitle">Konseptual</h2><p id="flashDesc">Klik untuk melihat pengertian.</p></div></div></div>
+  <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px">
+   <button class="primary-btn" onclick="changeFlash(-1)">← Sebelumnya</button>
+   <button class="primary-btn" onclick="flipCard()">Balik Kartu</button>
+   <button class="primary-btn" onclick="changeFlash(1)">Selanjutnya →</button>
+  </div>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+ <div class="lesson-header"><small>FINAL EXAM • EVALUATION</small><h1>Uji Pemahamanmu!</h1><p>Kerjakan soal pilihan ganda dan lihat hasil nilaimu secara otomatis.</p></div>
+ <div class="stat-grid">
+  <div class="stat"><div class="number">20</div><p>Jumlah Soal</p></div>
+  <div class="stat"><div class="number">100</div><p>Nilai Maksimal</p></div>
+  <div class="stat"><div class="number">XI</div><p>Level</p></div>
+ </div>
+ <div id="quizContainer"></div>
+ <button class="primary-btn" id="submitQuiz" onclick="gradeQuiz()">KUMPULKAN JAWABAN →</button>
+ <div id="quizResult"></div>
+</section>
+
+<div class="footer">ARTSPACE • DIGITAL LEARNING STUDIO<br>MEDIA PEMBELAJARAN SENI BUDAYA KELAS XI</div>
+</main>
+</div>
+<div class="toast" id="toast">✓ Berhasil!</div>
+
+<script>
+const pages={
+ home:"DASHBOARD",apresiasi:"BERAPRESIASI SENI RUPA",
+ berkarya:"BERKARYA SENI RUPA",ekspresi:"BEREKSPRESI",
+ eksperimen:"BEREKSPERIMEN",penciptaan:"PENCIPTAAN SENI RUPA",
+ visual:"ASPEK VISUAL",operasional:"ASPEK OPERASIONAL",
+ lukis:"SENI LUKIS",unsur:"UNSUR SENI RUPA",
+ prinsip:"PRINSIP SENI RUPA",teknik:"TEKNIK DAN MEDIA",
+ ringkasan:"RANGKUMAN",flashcard:"FLASHCARD",quiz:"KUIS INTERAKTIF"
+};
+
+let completed=new Set();
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('crumb').textContent=pages[id]||id.toUpperCase();
+ document.getElementById('sidebar').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuToggle').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+
+document.getElementById('themeBtn').onclick=()=>{
+ document.body.classList.toggle('light');
+ document.getElementById('themeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀️';
+};
+
+function updateProgress(){
+ let percent=Math.round(completed.size/10*100);
+ document.getElementById('progressText').textContent=percent+'%';
+ document.getElementById('completedText').textContent=completed.size;
+ document.getElementById('progressBar').style.width=percent+'%';
+}
+function complete(id){
+ completed.add(id);
+ updateProgress();
+ toast('Materi berhasil ditandai selesai!');
+}
+function toast(msg){
+ let t=document.getElementById('toast');
+ t.textContent='✓ '+msg;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2400);
+}
+function scrollToId(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+const cards=[
+ ["Konseptual","Aspek yang berhubungan dengan ide, gagasan, inspirasi, dan prinsip estetika."],
+ ["Visual","Aspek yang berhubungan dengan struktur visual, komposisi, dan gaya pribadi."],
+ ["Operasional","Aspek teknis penciptaan karya dari persiapan hingga tahap akhir."],
+ ["Figuratif","Karya seni yang menggambarkan objek alamiah yang dapat dikenali."],
+ ["Nonfiguratif","Karya seni yang tidak menggambarkan objek alamiah secara langsung."],
+ ["Fluensi","Kemampuan menghasilkan banyak gagasan."],
+ ["Fleksibilitas","Kemampuan menggunakan berbagai pendekatan."],
+ ["Orisinalitas","Kemampuan menghasilkan gagasan yang asli dan unik."],
+ ["Elaborasi","Kemampuan memperinci dan mengembangkan gagasan."],
+ ["Redefinisi","Kemampuan melihat sesuatu dari sudut pandang berbeda."],
+ ["Hue","Identitas atau nama warna."],
+ ["Value","Tingkat terang dan gelap warna."],
+ ["Saturation","Tingkat kejenuhan atau kemurnian warna."],
+ ["Katarsis","Pelepasan tekanan emosional melalui kegiatan tertentu."],
+ ["Mural","Lukisan yang dibuat pada permukaan dinding."]
+];
+let flashIndex=0,flipped=false;
+function renderFlash(){
+ let c=cards[flashIndex];
+ document.getElementById('flashTitle').textContent=flipped?'PENGERTIAN':c[0];
+ document.getElementById('flashDesc').textContent=flipped?c[1]:'Klik untuk melihat pengertian.';
+ document.getElementById('flashCount').textContent=`Kartu ${flashIndex+1} dari ${cards.length}`;
+}
+function flipCard(){flipped=!flipped;renderFlash()}
+function changeFlash(n){
+ flashIndex=(flashIndex+n+cards.length)%cards.length;
+ flipped=false;renderFlash();
+}
+renderFlash();
+
+const questions=[
+["Kegiatan mengungkapkan perasaan melalui karya seni disebut ....",["Apresiasi","Berekspresi","Evaluasi","Observasi"],1],
+["Tahapan setelah mencoba dalam pendekatan saintifik adalah ....",["Menyajikan","Mengamati","Menalar","Menanyakan"],2],
+["Sumber inspirasi dari emosi dan pengalaman pribadi disebut ....",["Eksternal","Internal","Estetis","Pragmatis"],1],
+["Interes seni sebagai alat mencapai tujuan tertentu disebut ....",["Reflektif","Estetis","Pragmatis","Visual"],2],
+["Kemampuan menghasilkan gagasan asli dan unik disebut ....",["Fluensi","Fleksibilitas","Elaborasi","Orisinalitas"],3],
+["Tahap pengadaan bahan dan alat adalah ....",["Persiapan","Pelaksanaan","Akhir","Evaluasi"],0],
+["Aspek yang mencakup struktur visual dan komposisi adalah ....",["Konseptual","Operasional","Visual","Psikologis"],2],
+["Karya yang tidak menggambarkan objek alamiah secara langsung disebut ....",["Figuratif","Semifiguratif","Naturalisme","Nonfiguratif"],3],
+["Prinsip perbandingan ukuran disebut ....",["Harmony","Proportion","Rhythm","Balance"],1],
+["Garis horizontal memberikan kesan ....",["Tidak stabil","Tenang dan luas","Agresif","Kacau"],1],
+["Campuran merah dan kuning menghasilkan ....",["Hijau","Ungu","Oranye","Biru"],2],
+["Tingkat terang dan gelap warna disebut ....",["Hue","Value","Saturation","Pigmen"],1],
+["Tekstur yang hanya terlihat disebut ....",["Nyata","Kasar","Semu","Keras"],2],
+["Faktor rohaniah dalam seni lukis disebut ....",["Fisioplastis","Ideoplastis","Operasional","Visual"],1],
+["Kemampuan memahami perasaan orang lain disebut ....",["Evaluasi","Interpretasi","Empati","Sensasi"],2],
+["Lukisan pada permukaan dinding disebut ....",["Potret","Mural","Mosaik","Enamel"],1],
+["Teknik melukis menggunakan titik-titik disebut ....",["Arsir","Plakat","Pointilis","Aquarel"],2],
+["Warna yang saling berlawanan pada lingkaran warna disebut ....",["Primer","Sekunder","Komplementer","Akromatik"],2],
+["Kebudayaan sebagai hasil fisik karya manusia disebut ....",["Gagasan","Aktivitas","Artefak","Norma"],2],
+["Prinsip yang menjadi pusat perhatian dalam karya seni disebut ....",["Harmony","Emphasis","Rhythm","Proportion"],1]
+];
+function renderQuiz(){
+ let html='';
+ questions.forEach((q,i)=>{
+  html+=`<div class="quiz-question" id="question${i}">
+   <h3>${i+1}. ${q[0]}</h3>
+   ${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> <span>${String.fromCharCode(65+j)}. ${o}</span></label>`).join('')}
+  </div>`;
+ });
+ document.getElementById('quizContainer').innerHTML=html;
+}
+function gradeQuiz(){
+ let score=0,answered=0;
+ questions.forEach((q,i)=>{
+  let selected=document.querySelector(`input[name="q${i}"]:checked`);
+  let options=document.querySelectorAll(`#question${i} .option`);
+  options.forEach((o,j)=>{
+   o.classList.remove('correct','wrong');
+   if(j===q[2])o.classList.add('correct');
+  });
+  if(selected){
+   answered++;
+   if(Number(selected.value)===q[2])score++;
+   else options[Number(selected.value)].classList.add('wrong');
+  }
+ });
+ let value=Math.round(score/questions.length*100);
+ let msg=value>=90?'Luar biasa! Pemahamanmu sangat baik.':value>=75?'Bagus! Terus tingkatkan pemahamanmu.':value>=60?'Cukup baik. Pelajari kembali materi yang salah.':'Jangan menyerah. Baca ulang materi dan coba kembali.';
+ document.getElementById('quizResult').innerHTML=`<div class="result"><div style="font-size:40px">🏆</div><h2>${value}</h2><p>Nilai Akhir</p><br><strong>${score} benar dari ${questions.length} soal</strong><p>${answered} soal sudah dijawab.</p><p>${msg}</p><button class="primary-btn" onclick="resetQuiz()">ULANGI KUIS</button></div>`;
+ document.getElementById('submitQuiz').style.display='none';
+ document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+}
+function resetQuiz(){
+ renderQuiz();
+ document.getElementById('quizResult').innerHTML='';
+ document.getElementById('submitQuiz').style.display='inline-block';
+}
+renderQuiz();
+updateProgress();
+</script>
+</body>
+</html>
